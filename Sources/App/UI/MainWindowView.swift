@@ -1229,7 +1229,11 @@ struct MainWindowView: View {
                     }
                     .fixedSize(horizontal: false, vertical: true)
                     Spacer()
-                    Toggle("Live notes", isOn: $settings.liveNotesEnabled)
+                    // Through the model, so turning it off mid-recording also stops sending audio.
+                    Toggle("Live notes", isOn: Binding(
+                        get: { settings.liveNotesEnabled },
+                        set: { if $0 != settings.liveNotesEnabled { model.toggleLiveNotes() } }
+                    ))
                         .toggleStyle(.switch)
                         .labelsHidden()
                         .controlSize(.small)
